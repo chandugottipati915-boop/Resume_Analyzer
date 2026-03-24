@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume & JD Matcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/styles/main.css" />
+
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Mammoth.js for .docx -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <span class="logo">resume<em>match</em></span>
+    <span class="tagline">drop a document · paste a job · see the fit</span>
+    <div class="api-key-wrap">
+      <input
+        type="password"
+        id="api-key-input"
+        class="api-key-input"
+        placeholder="Paste Groq API key…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <span class="api-key-status" id="api-key-status"></span>
+    </div>
+  </header>
+
+  <main class="app">
+
+    <!-- LEFT PANEL: Document Viewer -->
+    <section class="panel panel-left" id="panel-left">
+      <div class="panel-header">
+        <span class="panel-label">document</span>
+        <span class="file-name" id="file-name"></span>
+        <button class="btn-clear" id="btn-clear-doc" style="display:none" title="Clear document">✕</button>
+      </div>
+
+      <div class="panel-body" id="left-body">
+        <label class="upload-zone" id="upload-zone" for="file-input">
+          <input type="file" id="file-input" accept=".txt,.md,.pdf,.docx" />
+          <div class="upload-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="4" width="32" height="40" rx="4" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M16 18h16M16 25h16M16 32h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="upload-title">Drop your resume here</p>
+          <p class="upload-sub">or <span class="upload-link">browse files</span></p>
+          <p class="upload-types">.txt · .md · .pdf · .docx</p>
+        </label>
+      </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="divider">
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- RIGHT PANEL: Job Description -->
+    <section class="panel panel-right" id="panel-right">
+      <div class="panel-header">
+        <span class="panel-label">job description</span>
+        <span class="word-count" id="word-count">0 words</span>
+        <button class="btn-clear" id="btn-clear-jd" title="Clear JD">✕</button>
+      </div>
+
+      <div class="panel-body panel-body-jd">
+        <textarea
+          id="jd-input"
+          class="jd-textarea"
+          placeholder="Paste the full job description here…
+
+Include the role overview, responsibilities, required skills, and qualifications. The more detail, the better the match analysis."
+        ></textarea>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ANALYSE BAR -->
+  <footer class="analyse-bar" id="analyse-bar">
+    <div class="analyse-status" id="analyse-status">Add a document and job description to analyse the match</div>
+    <button class="btn-analyse" id="btn-analyse" disabled>
+      <span class="btn-analyse-text">Analyse Match</span>
+      <span class="btn-analyse-icon">→</span>
+    </button>
+  </footer>
+
+  <!-- RESULTS MODAL -->
+  <div class="results-overlay" id="results-overlay" style="display:none">
+    <div class="results-panel">
+      <div class="results-header">
+        <span class="results-title">Match Analysis</span>
+        <button class="btn-close" id="btn-close-results">✕</button>
+      </div>
+      <div class="results-body" id="results-body">
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../src/main.js"></script>
+</body>
+</html>
